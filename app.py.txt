@@ -1,0 +1,38 @@
+from flask import Flask, render_template, request, jsonify
+import google.generativeai as genai
+import os
+
+app = Flask(__name__)
+
+genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/analyze', methods=['POST'])
+def analyze():
+    user_text = request.form.get("text")
+
+    model = genai.GenerativeModel("gemini-1.5-flash")
+
+    prompt = f"""
+    Проанализируй текст ниже и выдай структурированный JSON:
+    - Главная проблема
+    - Причины
+    - Подсознательные блоки
+    - Детские травмы (если видны)
+    - Эмоции
+    - Триггеры
+    - Потайные желания
+    - Рекомендации
+    - 3 готовые вирусные формулировки для Reels
+    ТЕКСТ: {user_text}
+    """
+
+    response = model.generate_content(prompt)
+
+    return jsonify({"result": response.text})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=10000)

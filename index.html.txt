@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Психоанализ текста</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background: #f7f7f7; }
+        .box { background: white; padding: 20px; border-radius: 10px; width: 600px; margin: auto; }
+        textarea { width: 100%; height: 180px; padding: 10px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        .result { white-space: pre-wrap; background: #eee; padding: 20px; margin-top: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>AI Анализ текста</h2>
+
+        <form id="form">
+            <textarea name="text" placeholder="Введите текст клиентки..."></textarea>
+            <br><br>
+            <button type="submit">Анализировать</button>
+        </form>
+
+        <div id="output" class="result" style="display:none;"></div>
+    </div>
+
+<script>
+    document.getElementById("form").onsubmit = async function(e) {
+        e.preventDefault();
+        let formData = new FormData(this);
+
+        let response = await fetch("/analyze", { method: "POST", body: formData });
+        let data = await response.json();
+
+        let out = document.getElementById("output");
+        out.style.display = "block";
+        out.innerText = data.result;
+    }
+</script>
+
+</body>
+</html>
